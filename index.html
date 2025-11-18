@@ -8,10 +8,10 @@
     <script src="/socket.io/socket.io.js"></script>
     <script>
       const socket = io();
-
+      const name=prompt()
       function sendMessage() {
         const msg = document.getElementById('msg').value;
-        socket.emit('chat message', msg);
+        socket.emit('chat message', name+":"+msg);
       }
 
       socket.on('chat message', (msg) => {
